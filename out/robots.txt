@@ -1,6 +1,4 @@
-User-Agent: *
+User-agent: *
 Allow: /
-Disallow: /_next/
 
-Host: https://www.roistudio.co.il
-Sitemap: https://www.roistudio.co.il/sitemap.xml
+Sitemap: https://adi-levi.vercel.app/sitemap.xml

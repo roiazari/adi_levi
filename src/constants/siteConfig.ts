@@ -4,7 +4,7 @@
  */
 export const siteConfig = {
   siteName: "עדי לוי",
-  siteUrl: "https://www.roistudio.co.il",
+  siteUrl: "https://adi-levi.vercel.app",
   contactName: "עדי לוי",
   email: "roiazari148@gmail.com",
   /** E.164 for tel: links */

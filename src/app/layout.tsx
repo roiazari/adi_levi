@@ -16,10 +16,18 @@ const heebo = Heebo({
   variable: "--font-heebo",
 });
 
-const SITE_URL = siteConfig.siteUrl;
+/**
+ * Absolute URL required for WhatsApp / Facebook OG crawlers (relative paths → `metadataBase` + path).
+ * @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+ */
+const METADATA_BASE = new URL("https://adi-levi.vercel.app/");
 
-/** Social / OG preview — professional photo from `public` */
-const OG_IMAGE_PATH = "/adi_levi_pic.jpg";
+const SITE_URL = METADATA_BASE.href;
+
+/** OG image in `public` — `og-image.jpg` (1200×630 recommended; file copied from professional photo). */
+const OG_IMAGE_PATH = "/og-image.jpg";
+
+const OG_IMAGE_ALT = 'עו"ד עדי לוי';
 
 const SITE_TITLE =
   "עו\"ד עדי לוי | מומחית לדיני מקרקעין, תמ\"א 38 ועסקאות מכר";
@@ -28,7 +36,7 @@ const SITE_DESCRIPTION =
   "משרד עורכת דין עדי לוי מתמחה בליווי משפטי מקצועי בעסקאות מקרקעין, יד שנייה, קנייה מקבלן והתחדשות עירונית. ליווי אישי וביטחון משפטי לכל אורך העסקה.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: METADATA_BASE,
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
@@ -44,7 +52,7 @@ export const metadata: Metadata = {
     "פינוי בינוי",
     "חולון",
   ],
-  authors: [{ name: siteConfig.siteName, url: SITE_URL }],
+  authors: [{ name: siteConfig.siteName, url: new URL("/", METADATA_BASE).href }],
   creator: siteConfig.siteName,
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
@@ -83,7 +91,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.siteName} — עורכת דין לדיני מקרקעין`,
+        alt: OG_IMAGE_ALT,
         type: "image/jpeg",
       },
     ],
@@ -95,7 +103,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_PATH,
-        alt: `${siteConfig.siteName} — עורכת דין לדיני מקרקעין`,
+        alt: OG_IMAGE_ALT,
       },
     ],
   },
