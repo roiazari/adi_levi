@@ -1,52 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CodeXml, MonitorSmartphone, ImagePlus, ShieldCheck, LineChart, UserCheck } from "lucide-react";
+import {
+  Handshake,
+  Building2,
+  Landmark,
+  FileSignature,
+  Gift,
+  Calculator,
+  ClipboardList,
+  ScrollText,
+} from "lucide-react";
 
-const values = [
+const services = [
   {
-    title: "אדריכלות קוד",
+    title: "ליווי עסקאות מכר יד שנייה",
     description:
-      "בנייה בקוד ללא 'משקל עודף' של תבניות כבדות. אתר מהיר, נקי ומאובטח בסטנדרט הנדסי גבוה.",
-    icon: <CodeXml className="w-8 h-8" />,
+      "ייצוג קונים ומוכרים, ביצוע בדיקות מקדמיות (טאבו, עירייה, הנדסה), ניהול משא ומתן על החוזה ורישום הזכויות.",
+    icon: Handshake,
   },
   {
-    title: "עיצוב מודרני ורספונסיבי",
+    title: "רכישת דירה מקבלן",
     description:
-      "התאמה מושלמת לכל סוגי המכשירים - סמארטפונים, טאבלטים ומחשבים, כדי שהעסק שלכם ייראה מעולה מכל מקום.",
-    icon: <MonitorSmartphone className="w-8 h-8" />,
+      "בדיקת חוזה המכר המורכב של הקבלן, הבטחת ערבויות חוק המכר, ושמירה על האינטרסים של הקונה אל מול הגוף הקבלני.",
+    icon: Building2,
   },
   {
-    title: "כל המדיה במקום אחד",
+    title: 'התחדשות עירונית (תמ"א 38 ופינוי בינוי)',
     description:
-      "ניהול והטמעה של כל הנכסים הוויזואליים: לוגו, תוכן שיווקי, מפות גוגל וסרטוני וידאו מקצועיים.",
-    icon: <ImagePlus className="w-8 h-8" />,
+      "ייצוג בעלי דירות או יזמים, ליווי מהשלב התכנוני ועד לקבלת המפתח, תוך הקפדה על קבלת בטוחות מקסימליות.",
+    icon: Landmark,
   },
   {
-    title: "עמידה ברגולציה",
+    title: "הסכמי שכירות (למגורים ומסחרי)",
     description:
-      "הטמעה מלאה של תפריט נגישות והצהרת נגישות על פי החוק בישראל, כדי שהאתר יהיה פתוח ובטוח לכולם.",
-    icon: <ShieldCheck className="w-8 h-8" />,
+      "עריכת חוזים המגנים על בעלי נכסים או שוכרים, הסדרת ערבויות וסעיפי פינוי/אופציה.",
+    icon: FileSignature,
   },
   {
-    title: "שליטה מלאה בנתונים",
+    title: "העברת זכויות ללא תמורה (מתנה)",
     description:
-      "חיבור ל-Google Analytics ו-Search Console. תקבלו דשבורד ברור שמראה בדיוק מי נכנס לאתר ומאיפה, בלי ניחושים.",
-    icon: <LineChart className="w-8 h-8" />,
+      "ליווי משפטי בהעברת נכסים בתוך המשפחה, טיפול בהיבטי המיסוי ודיווח לרשויות המס.",
+    icon: Gift,
   },
   {
-    title: "ליווי אישי מקצועי",
+    title: "מיסוי מקרקעין",
     description:
-      "קשר ישיר מולי . בלי מוקדי מכירות ובלי 'טלפון שבור' - אני כאן לכל שאלה.",
-    icon: <UserCheck className="w-8 h-8" />,
+      "תכנון מס שבח, מס רכישה והיטלי השבחה – המטרה היא למזער עלויות עבור הלקוח באופן חוקי.",
+    icon: Calculator,
+  },
+  {
+    title: "רישום והסדרת מקרקעין",
+    description:
+      "רישום בתים משותפים, תיקון צווי רישום, העברת זכויות במינהל מקרקעי ישראל וחברות משכנות.",
+    icon: ClipboardList,
+  },
+  {
+    title: "ייפוי כוח מתמשך",
+    description:
+      "ליווי מקצועי בהכנת ייפוי כוח מתמשך, התאמה אישית לצורכי המשפחה והעתיד, והפקדה מסודרת בהתאם לדרישות הדין.",
+    icon: ScrollText,
   },
 ];
 
 export function Services() {
   return (
     <motion.section
-      id="value"
-      className="py-20 md:py-28 bg-white"
+      id="services"
+      className="py-20 md:py-28 bg-black text-neutral-100 border-y border-primary-900/25"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -54,29 +75,36 @@ export function Services() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.h2
-          className="text-3xl sm:text-4xl font-bold text-slate-800 text-center mb-12"
+          className="text-3xl sm:text-4xl font-bold text-white text-center mb-12"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          מה אתם מקבלים ממני?
+          השירותים שלי
         </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {values.map((value, i) => (
-            <motion.div
-              key={value.title}
-              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-sm text-right"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.05 * i }}
-            >
-              <div className="flex justify-start mb-4 text-primary-600">{value.icon}</div>
-              <h3 className="text-xl font-semibold text-slate-800 mb-2 text-right">{value.title}</h3>
-              <p className="text-slate-600 leading-relaxed text-right">{value.description}</p>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {services.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                className="p-6 rounded-2xl bg-neutral-950/90 border border-primary-900/40 shadow-sm text-right"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.05 * Math.min(i, 7) }}
+              >
+                <div className="flex justify-start mb-4 text-primary-400">
+                  <Icon className="w-8 h-8 shrink-0" strokeWidth={1.75} aria-hidden />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2 text-right leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-neutral-400 leading-relaxed text-right">{item.description}</p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </motion.section>

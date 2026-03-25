@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /_next/
+
+Host: https://www.roistudio.co.il
+Sitemap: https://www.roistudio.co.il/sitemap.xml

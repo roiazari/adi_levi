@@ -6,36 +6,17 @@ import { X } from "lucide-react";
 
 const navLinks = [
   { href: "#about", label: "אודות" },
+  { href: "#services", label: "השירותים שלי" },
   { href: "#reviews", label: "לקוחות מספרים" },
   { href: "#vision", label: "החזון המקצועי" },
-  { href: "#value", label: "הערך שלכם" },
-  { href: "#pricing", label: "מחירים" },
-  { href: "#portfolio", label: "דוגמאות" },
-  { href: "#faq", label: "שאלות ותשובות" },
+  { href: "#articles", label: "מאמרים ומדריכים" },
+  { href: "#faq", label: "שאלות נפוצות" },
+  { href: "#pricing", label: "מחירון שירותים" },
   { href: "#contact", label: "צור קשר" },
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [uiReady, setUiReady] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const show = () => setUiReady(true);
-    if (typeof window !== "undefined" && window.scrollY > 40) {
-      show();
-    }
-    if (typeof window !== "undefined") {
-      window.addEventListener("roi-ui-ready", show);
-      return () => window.removeEventListener("roi-ui-ready", show);
-    }
-  }, []);
 
   useEffect(() => {
     document.documentElement.dir = "rtl";
@@ -45,22 +26,18 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -20 }}
-        animate={uiReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-        transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
-        } ${uiReady ? "" : "pointer-events-none"}`}
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="fixed top-0 left-0 right-0 z-50 bg-black backdrop-blur-md shadow-md border-b border-primary-900/40 transition-shadow duration-300"
       >
-        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-row-reverse items-center justify-between h-16 md:h-20">
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" dir="rtl">
+          <div className="flex flex-row items-center justify-between h-16 md:h-20 w-full">
             <a
-              href="#hero"
-              className={`text-xl md:text-2xl font-bold transition-colors tracking-tight ${
-                isScrolled ? "text-primary-700 hover:text-primary-800" : "text-white hover:text-primary-100"
-              }`}
+              href="#about"
+              className="text-xl md:text-2xl font-bold text-white hover:text-primary-300 transition-colors tracking-tight"
             >
-              Roi Studio
+              עדי לוי
             </a>
 
             <div className="hidden md:flex items-center gap-8 text-right">
@@ -68,9 +45,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`font-medium transition-colors ${
-                    isScrolled ? "text-slate-700 hover:text-primary-600" : "text-slate-100 hover:text-white"
-                  }`}
+                  className="font-medium text-white hover:text-primary-300 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -80,9 +55,7 @@ export function Navbar() {
             <div className="flex items-center gap-2 md:hidden">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`p-2 rounded-lg hover:bg-slate-100/30 ${
-                  isScrolled ? "text-slate-700" : "text-slate-100"
-                }`}
+                className="p-2 rounded-lg text-white hover:text-primary-300 hover:bg-white/10"
                 aria-label="תפריט"
               >
                 {isMobileMenuOpen ? (
@@ -117,13 +90,13 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
               style={{ willChange: "transform, opacity" }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-white/90 backdrop-blur-lg shadow-xl z-50 p-6 md:hidden"
+              className="fixed top-0 right-0 bottom-0 w-72 bg-black/98 backdrop-blur-lg border-l border-primary-900/40 shadow-xl z-50 p-6 md:hidden"
             >
               <div className="flex justify-end items-center mb-6">
                 <button
                   type="button"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-2 rounded-lg text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 transition-all duration-300"
+                  className="p-2 rounded-lg text-white hover:text-primary-300 hover:bg-white/10 transition-all duration-300"
                   aria-label="סגור תפריט"
                 >
                   <X className="w-6 h-6" />
@@ -140,7 +113,7 @@ export function Navbar() {
                       const el = document.querySelector(link.href);
                       el?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
-                    className="block text-gray-700 hover:text-primary-600 hover:bg-primary-50/50 active:text-primary-600 active:bg-primary-50/50 font-medium py-3 px-4 rounded-xl transition-colors duration-150"
+                    className="block text-white hover:text-primary-300 hover:bg-white/10 active:text-primary-200 font-medium py-3 px-4 rounded-xl transition-colors duration-150"
                   >
                     {link.label}
                   </a>

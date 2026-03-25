@@ -8,6 +8,7 @@ import { AccessibilityStatementModal } from "@/components/AccessibilityStatement
 import { PrivacyPolicyModal } from "@/components/PrivacyPolicyModal";
 import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { siteConfig } from "@/constants/siteConfig";
 
 const heebo = Heebo({
   subsets: ["latin", "hebrew"],
@@ -15,60 +16,88 @@ const heebo = Heebo({
   variable: "--font-heebo",
 });
 
-const SITE_URL = "https://www.roistudio.co.il";
-const RLM = "\u200f";
-const OG_IMAGE_ABS = "https://www.roistudio.co.il/logo.png";
+const SITE_URL = siteConfig.siteUrl;
+
+/** Social / OG preview — professional photo from `public` */
+const OG_IMAGE_PATH = "/adi_levi_pic.jpg";
+
+const SITE_TITLE =
+  "עו\"ד עדי לוי | מומחית לדיני מקרקעין, תמ\"א 38 ועסקאות מכר";
+
+const SITE_DESCRIPTION =
+  "משרד עורכת דין עדי לוי מתמחה בליווי משפטי מקצועי בעסקאות מקרקעין, יד שנייה, קנייה מקבלן והתחדשות עירונית. ליווי אישי וביטחון משפטי לכל אורך העסקה.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${RLM}Roi Studio | בונים אתר שמקדם את העסק שלך`,
-  description:
-    `${RLM}בניית אתרים מהירים ומודרניים, המעוצבים באופן מדויק עם התאמה מלאה לגוגל (SEO) – כל מה שהעסק שלך צריך כדי להתקדם ברשת ולהתחיל להזרים לקוחות.`,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
-    "בניית אתרים",
-    "בניית אתרי תדמית",
-    "SEO",
-    "קידום אתרים",
-    "עיצוב אתרים",
-    "Roi Studio",
-    "בניית אתרים לעסקים",
+    "עדי לוי",
+    "עורכת דין",
+    "דיני מקרקעין",
+    "מקרקעין",
+    "תמ״א 38",
+    "התחדשות עירונית",
+    "עסקאות מכר",
+    "קנייה מקבלן",
+    "יד שנייה",
+    "פינוי בינוי",
+    "חולון",
   ],
-  authors: [{ name: "Roi Studio", url: SITE_URL }],
-  creator: "Roi Studio",
-  robots: "index, follow",
-  alternates: { canonical: SITE_URL },
+  authors: [{ name: siteConfig.siteName, url: SITE_URL }],
+  creator: siteConfig.siteName,
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon0.svg", type: "image/svg+xml" },
-      { url: "/icon1.png", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
-    apple: "/apple-icon.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    other: [
+      {
+        rel: "icon",
+        url: "/web-app-manifest-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        rel: "icon",
+        url: "/web-app-manifest-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
   },
-  manifest: "/manifest.json",
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "he_IL",
     url: SITE_URL,
-    siteName: "Roi Studio",
-    title: `${RLM}Roi Studio | בונים אתר שמקדם את העסק שלך`,
-    description:
-      `${RLM}בניית אתרים מהירים ומודרניים, המעוצבים באופן מדויק עם התאמה מלאה לגוגל (SEO) – כל מה שהעסק שלך צריך כדי להתקדם ברשת ולהתחיל להזרים לקוחות.`,
+    siteName: siteConfig.siteName,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: OG_IMAGE_ABS,
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Roi Studio Logo",
+        alt: `${siteConfig.siteName} — עורכת דין לדיני מקרקעין`,
+        type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${RLM}Roi Studio | בונים אתר שמקדם את העסק שלך`,
-    description:
-      `${RLM}בניית אתרים מהירים ומודרניים המעוצבים באופן מדויק ומביאים תוצאות.`,
-    images: [OG_IMAGE_ABS],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        alt: `${siteConfig.siteName} — עורכת דין לדיני מקרקעין`,
+      },
+    ],
   },
 };
 

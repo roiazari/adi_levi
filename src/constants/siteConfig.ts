@@ -3,9 +3,9 @@
  * Update values here to keep copy consistent across the site.
  */
 export const siteConfig = {
-  siteName: "Roi Studio",
+  siteName: "עדי לוי",
   siteUrl: "https://www.roistudio.co.il",
-  contactName: "רועי עזרי",
+  contactName: "עדי לוי",
   email: "roiazari148@gmail.com",
   /** E.164 for tel: links */
   phoneE164: "+972542412474",

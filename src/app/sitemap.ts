@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/constants/siteConfig";
 
-const SITE_ORIGIN = "https://roistudio.co.il";
+const SITE_ORIGIN = new URL(siteConfig.siteUrl).origin;
 
 /**
  * Served at `/sitemap.xml` (App Router).
@@ -17,6 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    // Portfolio is a section on the homepage (`/#portfolio`), not a separate route — no extra URL needed.
+    // Homepage sections use hash anchors only — no extra URLs needed.
   ];
 }

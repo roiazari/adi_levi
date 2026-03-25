@@ -1,27 +1,23 @@
-import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { ProfessionalVision } from "@/components/ProfessionalVision";
-import { Pricing } from "@/components/Pricing";
+import { ArticlesSection } from "@/components/ArticlesSection";
 import { FAQ } from "@/components/FAQ";
+import { Pricing } from "@/components/Pricing";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { PreloadThree } from "@/components/PreloadThree";
-import { Portfolio } from "@/components/Portfolio";
 
 export default function Home() {
   return (
-    <main>
-      <PreloadThree />
-      <Hero />
+    <main className="pt-16 md:pt-20">
       <About />
+      <Services />
       <ReviewsSection />
       <ProfessionalVision />
-      <Services />
-      <Portfolio />
-      <Pricing />
+      <ArticlesSection />
       <FAQ />
+      <Pricing />
       <Contact />
       <Footer />
     </main>

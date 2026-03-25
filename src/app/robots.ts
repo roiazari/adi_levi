@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/constants/siteConfig";
 
-const SITE_ORIGIN = "https://roistudio.co.il";
+const SITE_ORIGIN = new URL(siteConfig.siteUrl).origin;
 
 /**
  * Served at `/robots.txt` (App Router).

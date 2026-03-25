@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Accessibility, Minus, Plus, RotateCcw } from "lucide-react";
 
@@ -77,7 +77,6 @@ function applyToBody(s: AccState) {
 
 export function AccessibilityMenu() {
   const [open, setOpen] = useState(false);
-  const [uiReady, setUiReady] = useState(false);
   const [state, setState] = useState<AccState>(defaultState);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -92,14 +91,6 @@ export function AccessibilityMenu() {
     applyToBody(state);
     saveState(state);
   }, [state]);
-
-  const show = useCallback(() => setUiReady(true), []);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.scrollY > 40) show();
-    window.addEventListener("roi-ui-ready", show);
-    return () => window.removeEventListener("roi-ui-ready", show);
-  }, [show]);
 
   useEffect(() => {
     if (!open) return;
@@ -150,9 +141,8 @@ export function AccessibilityMenu() {
         className="fixed bottom-6 left-6 z-[60] flex items-center justify-center w-14 h-14 rounded-full bg-slate-700 text-white shadow-lg hover:bg-slate-600 transition-colors"
         aria-label="תפריט נגישות"
         initial={{ opacity: 0, scale: 0.9 }}
-        animate={uiReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        style={!uiReady ? { pointerEvents: "none" } : undefined}
       >
         <Accessibility className="w-6 h-6" />
       </motion.button>

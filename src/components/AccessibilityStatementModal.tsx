@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as ScrollArea from "@radix-ui/react-scroll-area";
 import { X } from "lucide-react";
+import { siteConfig } from "@/constants/siteConfig";
 
 const STATEMENT_CONTENT = {
   title: "הצהרת נגישות",
@@ -11,7 +12,7 @@ const STATEMENT_CONTENT = {
   sections: [
     {
       heading: "מבוא",
-      body: "אנו ב-Roi Studio רואים חשיבות עליונה בהנגשת אתר האינטרנט שלנו לאנשים עם מוגבלויות, על מנת לאפשר לכלל האוכלוסייה, לרבות אנשים עם מוגבלויות, לגלוש בו בקלות ובנוחות. האתר הונגש בהתאם להוראות חוק שוויון זכויות לאנשים עם מוגבלות (התשנ\"ח-1998) והתקנות שהותקנו מכוחו.",
+      body: `משרד עו"ד ${siteConfig.siteName} רואה חשיבות עליונה בהנגשת אתר האינטרנט שלנו לאנשים עם מוגבלויות, על מנת לאפשר לכלל האוכלוסייה, לרבות אנשים עם מוגבלויות, לגלוש בו בקלות ובנוחות. האתר הונגש בהתאם להוראות חוק שוויון זכויות לאנשים עם מוגבלות (התשנ\"ח-1998) והתקנות שהותקנו מכוחו.`,
     },
     {
       heading: "רמת הנגישות",
@@ -33,7 +34,7 @@ const STATEMENT_CONTENT = {
     },
     {
       heading: "פרטי רכז הנגישות",
-      contact: { name: "רועי עזרי", email: "roiazari148@gmail.com" },
+      contact: { name: siteConfig.contactName, email: siteConfig.email },
     },
   ],
 };

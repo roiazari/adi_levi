@@ -1,24 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const WA_LINK = "https://wa.me/972542412474?text=היי%2C%20אני%20מעוניין%2Fת%20בשיחת%20ייעוץ%20לגבי%20בניית%20אתר";
 
 export function WhatsAppButton() {
-  const [uiReady, setUiReady] = useState(false);
-
-  useEffect(() => {
-    const show = () => setUiReady(true);
-    if (typeof window !== "undefined" && window.scrollY > 40) {
-      show();
-    }
-    if (typeof window !== "undefined") {
-      window.addEventListener("roi-ui-ready", show);
-      return () => window.removeEventListener("roi-ui-ready", show);
-    }
-  }, []);
-
   return (
     <motion.a
       href={WA_LINK}
@@ -26,9 +12,8 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#20bd5a] transition-colors floating-btn-exclude"
       initial={{ scale: 0, opacity: 0 }}
-      animate={uiReady ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.3, type: "spring", stiffness: 200 }}
-      style={!uiReady ? { pointerEvents: "none" } : undefined}
       aria-label="צור קשר בוואטסאפ"
     >
       <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">

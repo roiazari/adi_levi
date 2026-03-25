@@ -4,7 +4,7 @@
 
 :root {
   --background: #fafafa;
-  --foreground: #1e293b;
+  --foreground: #0a0a0a;
 }
 
 html {
@@ -68,12 +68,12 @@ body.acc-reduce-motion *::after {
 
 /* Focus styles for accessibility */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-primary-500;
+  @apply outline-2 outline-offset-2 outline-primary-600;
 }
 
 /* Selection */
 ::selection {
-  @apply bg-primary-200 text-primary-900;
+  @apply bg-primary-200 text-neutral-900;
 }
 
 /* Exclude floating buttons from body filters (grayscale, etc.) */

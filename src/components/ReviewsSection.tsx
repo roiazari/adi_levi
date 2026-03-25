@@ -35,45 +35,45 @@ export function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="py-20 md:py-28 bg-slate-950 text-slate-100 border-y border-slate-800/80"
+      className="py-20 md:py-28 bg-primary-100 text-neutral-950 border-y border-primary-200/70"
       dir="rtl"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col items-center text-center mb-12">
-          <p className="text-xs tracking-[0.25em] text-sky-300/80 uppercase">
+          <p className="text-xs tracking-[0.25em] text-primary-700/90 uppercase">
             Google Reviews
           </p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-neutral-950">
             לקוחות מספרים
           </h2>
-          <p className="mt-3 text-slate-300 max-w-2xl">
+          <p className="mt-3 text-neutral-700 max-w-2xl">
             בזמן ש-Google Reviews עדיין מתעדכנים בפרופיל העסק החדש, אפשר לצפות בפרופיל העסק ישירות בגוגל.
           </p>
         </div>
 
         <div className="mx-auto max-w-3xl">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/40 backdrop-blur-md p-8 sm:p-10 text-center shadow-[0_18px_60px_rgba(0,0,0,0.4)]">
+          <div className="rounded-3xl border border-primary-200/80 bg-white/95 backdrop-blur-sm p-8 sm:p-10 text-center shadow-[0_18px_50px_rgba(0,0,0,0.08)]">
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 border border-white/10 transition-colors hover:bg-white/10 hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60"
+              className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 border border-primary-200/80 transition-colors hover:bg-primary-100/90 hover:border-primary-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
               aria-label="פתחו את פרופיל העסק ב-Google"
             >
               <GoogleGIcon className="h-10 w-10" />
             </a>
-            <p className="text-slate-200 text-base sm:text-lg">
+            <p className="text-neutral-800 text-base sm:text-lg">
               לצפייה בפרופיל העסק בגוגל :
             </p>
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center justify-center rounded-xl border border-sky-400/25 bg-slate-950/40 px-5 py-3 text-sm sm:text-base font-semibold text-sky-200 hover:text-white hover:border-sky-300/40 hover:bg-slate-900/60 transition-colors"
+              className="mt-3 inline-flex items-center justify-center rounded-xl border border-primary-400/50 bg-primary-50/80 px-5 py-3 text-sm sm:text-base font-semibold text-neutral-900 hover:bg-primary-100 hover:border-primary-500/60 transition-colors"
             >
               פתחו את הפרופיל ב-Google
             </a>
-            <p className="mt-4 text-xs text-slate-400">
+            <p className="mt-4 text-xs text-neutral-600">
               (בקרוב נציג כאן את 5 הביקורות האחרונות ישירות מה-API)
             </p>
           </div>

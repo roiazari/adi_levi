@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-/** Must match the string dispatched from `Hero` */
 export const SHOW_COOKIE_BANNER_EVENT = "show-cookie-banner";
 
 const STORAGE_KEY = "roistudio-cookie-consent";
@@ -23,7 +22,11 @@ export function CookieBanner() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     window.addEventListener(SHOW_COOKIE_BANNER_EVENT, tryShow);
-    return () => window.removeEventListener(SHOW_COOKIE_BANNER_EVENT, tryShow);
+    const t = setTimeout(tryShow, 2000);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener(SHOW_COOKIE_BANNER_EVENT, tryShow);
+    };
   }, [tryShow]);
 
   const accept = () => {
