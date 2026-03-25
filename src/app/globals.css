@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fafafa;
+  --foreground: #1e293b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  direction: rtl;
+  font-family: var(--font-heebo), sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  text-align: right;
+}
+
+body[dir="ltr"] {
+  direction: ltr;
+}
+
+/* Accessibility: filters apply only to main content so floating menu/WhatsApp stay visible */
+#main-content.acc-contrast {
+  background-color: #020617;
+  color: #f9fafb;
+  min-height: 100vh;
+}
+
+#main-content.acc-contrast a {
+  color: #38bdf8;
+}
+
+#main-content.acc-grayscale {
+  filter: grayscale(1);
+}
+
+#main-content.acc-invert {
+  filter: invert(1);
+}
+
+/* These remain on body (no filter, so floating UI unaffected) */
+body.acc-readable-font {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+}
+
+body.acc-underline-links a {
+  text-decoration: underline;
+}
+
+body.acc-highlight-links a {
+  background-color: rgba(59, 130, 246, 0.2);
+  padding: 0.1em 0.2em;
+  border-radius: 0.15em;
+}
+
+body.acc-reduce-motion *,
+body.acc-reduce-motion *::before,
+body.acc-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Selection */
+::selection {
+  @apply bg-primary-200 text-primary-900;
+}
+
+/* Exclude floating buttons from body filters (grayscale, etc.) */
+.floating-btn-exclude {
+  filter: none !important;
+  isolation: isolate;
+}
